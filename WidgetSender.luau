@@ -1,5 +1,10 @@
 --!strict
 
+local RunService = game:GetService("RunService")
+if RunService:IsClient() then return end;
+
+
+
 local HttpService = game:GetService("HttpService")
 local LogService = game:GetService("LogService")
 
@@ -136,7 +141,7 @@ local function PostSnapshot(snapshot: {LogEntry})
 	end)
 
 	if not okRequest then
-		warn("Request failed:", responseOrErr)
+		warn("Could not connect to T64 Server, ensure widget is open and that HTTP Requests are enabled. Report issues to 3gData on discord")
 		return
 	end
 
